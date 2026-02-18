@@ -1,0 +1,270 @@
+:root {
+  --fondo: #151521;          /* más claro que negro puro */
+  --fondo-sec: #1e1e2f;      /* tarjetas */
+  --texto: #f1f1f5;
+  --morado: #8b5cf6;
+  --azul: #60a5fa;
+  --rosado: #f472b6;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    transition: 0.3s;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: #111;
+}
+
+nav ul { 
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--rosado);
+    transform: scale(1.1);
+}
+
+.hero {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+
+.color {
+    color: var(--morado);
+}
+
+.seccion {
+    padding: 4rem 2rem;
+    max-width: 900px;
+    margin: auto;
+}
+
+.barra {
+    margin-bottom: 1.5rem;
+}
+
+.progreso {
+    height: 10px;
+    background: #222;
+    position: relative;
+    border-radius: 5px;
+}
+
+.progreso::after {
+    content: "";
+    position: absolute;
+    height: 100%;
+    background: linear-gradient(90deg, var(--morado), var(--azul));
+    width: 0;
+    transition: 1s;
+    border-radius: 5px;
+}
+
+.html::after { width: 90%; } /* porcentaje de avance en el lenguaje */
+.css::after { width: 85%; } /* porcentaje de avance en el lenguaje */
+.js::after { width: 75%; } /* porcentaje de avance en el lenguaje */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px));
+    gap: 2rem;
+}
+
+.card {
+    background: var(--fondo-sec);
+    padding: 1.5rem;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+}
+
+.oculto {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s; 
+} 
+
+.mostrar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline {
+  position: relative;
+  margin: 3rem 0;
+  padding-left: 30px;
+  border-left: 3px solid var(--morado);
+}
+
+.evento {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.evento::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  background: var(--azul);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--azul);
+}
+
+.contenido {
+  background: var(--fondo-sec);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  transition: 0.5s;
+}
+
+.contenido:hover {
+  transform: translateX(10px);
+  box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+}
+
+.contador-container {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contador-container h3 {
+  font-size: 3rem;
+  color: var(--morado);
+  margin: 0;
+}
+
+.contador-container p {
+  color: var(--azul);
+  font-size: 1rem;
+}
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.stat h3 {
+  font-size: 2.5rem;
+  color: var(--morado);
+  margin: 0;
+}
+
+.stat p {
+  color: var(--azul);
+}
+
+button:hover {
+  box-shadow:
+    0 0 5px var(--morado),
+    0 0 15px var(--morado),
+    0 0 30px var(--azul);
+}
+
+#volverArriba {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--morado);
+  color: white;
+  border: none;
+  padding: 12px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  transition: 0.3s;
+}
+
+#volverArriba:hover {
+  box-shadow: 0 0 15px var(--morado);
+  transform: scale(1.1);
+}
+
+.btn-glow {
+
+    background: linear-gradient(45deg, #4facfe, #ff6ec7);
+    color: white;
+
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 0 10px rgba(255, 110, 199, 0.4);
+
+}
+
+.btn-hv:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 15px rgba(79, 172, 254, 0.6),
+        0 0 25px rgba(255, 110, 199, 0.6);
+
+}
+
+
+.dark-mode {
+    background: #0a0a0a;
+    color: #ffffff;
+}
+
+.dark-mode .seccion {
+    background: #111;
+}
+
+.dark-mode header {
+    background: rgba(0,0,0,0.8);
+}
+
+.dark-mode .btn-glow {
+    background: linear-gradient(45deg, #00c3ff, #ff4ecd);
+}
+
+/* MODO CLARO (por defecto) */
+body {
+    background: linear-gradient(135deg, #f5f7ff, #ffe6f2);
+    color: #111;
+    transition: 0.4s ease;
+}
+
+header {
+    background: rgba(255,255,255,0.8);
+}
+
+.seccion {
+    background: rgba(255,255,255,0.7);
+}
